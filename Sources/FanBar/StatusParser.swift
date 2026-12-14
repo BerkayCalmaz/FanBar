@@ -34,7 +34,9 @@ struct Snapshot {
     let fans: [FanReading]
     let temperatures: [TemperatureReading]
     var anyForced: Bool { fans.contains { $0.forced } }
-    var cpu: TemperatureReading? { temperatures.first { $0.group == "CPU" } }
+    var cpu: TemperatureReading? {
+        temperatures.filter { $0.group.hasPrefix("CPU") }.max { $0.maxCelsius < $1.maxCelsius }
+    }
 }
 
 extension Comparable {

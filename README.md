@@ -16,11 +16,11 @@
 
 ## Features
 
-- **CPU temperature in the menu bar.**
+- **CPU temperature in the menu bar:** the hottest P- or E-core sensor.
 - **Live fan readout:** RPM per fan, its min–max range, and whether macOS or FanBar is in control.
 - **Auto / Manual switch,** a 0–100 % slider and 25 / 50 / 75 / Max presets. The percentage is of each
   fan's own range: 0 % is the fan's minimum RPM, not off, and 100 % is its maximum.
-- **Grouped temperatures:** CPU, CPU (E), GPU, battery, surface and airflow. Each tile shows the hottest
+- **Grouped temperatures:** CPU (P), CPU (E), GPU, battery, surface and airflow. Each tile shows the hottest
   sensor in its group.
 - **Open at login.**
 - **`smcfan`,** a standalone command line tool that does the actual work.
@@ -35,8 +35,8 @@ FanBar has two parts.
   limits (`F<n>Mn`, `F<n>Mx`) and mode (`F<n>Md`).
 - **Taking control:** it sets the mode to forced (`F<n>Md = 1`) and writes a target clamped to the fan's
   limits. To hand control back, it sets the mode to `0`.
-- **Temperatures:** it walks the SMC's key index and keeps every `T*` sensor that reads between 5 and
-  125 °C, then groups them by the key's second letter (`Tp` CPU, `Te` CPU (E), `Tg` GPU,
+- **Temperatures:** it walks the SMC's key index and keeps every `T*` sensor that reads between 10 and
+  125 °C, then groups them by the key's second letter (`Tp` CPU (P), `Te` CPU (E), `Tg` GPU,
   `TB` battery, `Ts` surface, `Ta` airflow). Keys with no settled meaning are left out of the summary,
   because they mix real sensors with fan-curve setpoints.
 - **Nothing is hardcoded per model:** fan count, limits and sensors are all read at runtime.

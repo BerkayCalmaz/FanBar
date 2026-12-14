@@ -16,8 +16,9 @@
 #define SMC_VALUE_CAPACITY 32
 #define MAX_PLAUSIBLE_FANS 8
 
-// Many T* keys exist but are unpopulated and read 0 or garbage; only readings in this range count.
-#define TEMPERATURE_MIN_CELSIUS 5.0f
+// Many T* keys are unpopulated and read 0 or garbage, and power-gated core clusters report
+// placeholders up to about 8.4 C; only readings in this range count.
+#define TEMPERATURE_MIN_CELSIUS 10.0f
 #define TEMPERATURE_MAX_CELSIUS 125.0f
 
 typedef struct { char major, minor, build, reserved; uint16_t release; } SMCVersion;
@@ -194,7 +195,7 @@ typedef struct {
 } SensorGroup;
 
 static SensorGroup sensor_groups[] = {
-    { "CPU",     'p', 0, 0, 0, -1e9f, "" },
+    { "CPU (P)", 'p', 0, 0, 0, -1e9f, "" },
     { "CPU (E)", 'e', 0, 0, 0, -1e9f, "" },
     { "GPU",     'g', 0, 0, 0, -1e9f, "" },
     { "Battery", 'B', 0, 0, 0, -1e9f, "" },
